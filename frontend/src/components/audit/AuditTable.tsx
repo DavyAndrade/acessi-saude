@@ -1,6 +1,5 @@
 import { Table, TableBody, TableCell, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { ExternalLink, Eye, Download, ChevronRight, ArrowUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -62,6 +61,7 @@ export function AuditTable({
 
   const renderSortableHeader = (column: { key: string; label: string; sortable: boolean }) => (
     <TableCell
+      key={column.key}
       className={cn('cursor-pointer select-none', column.sortable && 'hover:bg-muted')}
       onClick={() => column.sortable && onSort?.(column.key)}
     >
@@ -132,11 +132,12 @@ export function AuditTable({
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => e.stopPropagation()}>
-                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                        <span className="sr-only">Ações para {audit.url}</span>
-                      </Button>
+                    <DropdownMenuTrigger
+                      className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only">Ações para {audit.url}</span>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onViewDetails(audit); }}>

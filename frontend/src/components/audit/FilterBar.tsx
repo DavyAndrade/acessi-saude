@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -89,20 +89,21 @@ export function FilterBar({
 
       <div className="flex flex-wrap items-center gap-3">
         <Popover open={wcagOpen} onOpenChange={setWcagOpen}>
-          <PopoverTrigger>
-            <Button
-              variant="outline"
-              className={cn('gap-2', filters.wcagLevels.length > 0 && 'bg-primary/10 text-primary border-primary/20')}
-              ref={wcagButtonRef}
-            >
-              <Filter className="h-4 w-4" aria-hidden="true" />
-              <span>WCAG</span>
-              {filters.wcagLevels.length > 0 && (
-                <span className="flex items-center gap-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
-                  {filters.wcagLevels.length}
-                </span>
-              )}
-            </Button>
+          <PopoverTrigger
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'gap-2',
+              filters.wcagLevels.length > 0 && 'bg-primary/10 text-primary border-primary/20'
+            )}
+            ref={wcagButtonRef}
+          >
+            <Filter className="h-4 w-4" aria-hidden="true" />
+            <span>WCAG</span>
+            {filters.wcagLevels.length > 0 && (
+              <span className="flex items-center gap-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
+                {filters.wcagLevels.length}
+              </span>
+            )}
           </PopoverTrigger>
           <PopoverContent className="w-56 p-2" side="bottom" align="start">
             <div className="flex items-center justify-between px-2 py-1">
@@ -129,20 +130,21 @@ export function FilterBar({
         </Popover>
 
         <Popover open={severityOpen} onOpenChange={setSeverityOpen}>
-          <PopoverTrigger>
-            <Button
-              variant="outline"
-              className={cn('gap-2', filters.severities.length > 0 && 'bg-primary/10 text-primary border-primary/20')}
-              ref={severityButtonRef}
-            >
-              <Filter className="h-4 w-4" aria-hidden="true" />
-              <span>Severidade</span>
-              {filters.severities.length > 0 && (
-                <span className="flex items-center gap-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
-                  {filters.severities.length}
-                </span>
-              )}
-            </Button>
+          <PopoverTrigger
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'gap-2',
+              filters.severities.length > 0 && 'bg-primary/10 text-primary border-primary/20'
+            )}
+            ref={severityButtonRef}
+          >
+            <Filter className="h-4 w-4" aria-hidden="true" />
+            <span>Severidade</span>
+            {filters.severities.length > 0 && (
+              <span className="flex items-center gap-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
+                {filters.severities.length}
+              </span>
+            )}
           </PopoverTrigger>
           <PopoverContent className="w-56 p-2" side="bottom" align="start">
             <div className="flex items-center justify-between px-2 py-1">
@@ -169,19 +171,20 @@ export function FilterBar({
         </Popover>
 
         <Popover>
-          <PopoverTrigger>
-            <Button
-              variant="outline"
-              className={cn('gap-2', (filters.dateRange.from || filters.dateRange.to) && 'bg-primary/10 text-primary border-primary/20')}
-            >
-              <CalendarIcon className="h-4 w-4" aria-hidden="true" />
-              <span>Período</span>
-              {(filters.dateRange.from || filters.dateRange.to) && (
-                <span className="flex items-center gap-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
-                  {(filters.dateRange.from ? 1 : 0) + (filters.dateRange.to ? 1 : 0)}
-                </span>
-              )}
-            </Button>
+          <PopoverTrigger
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'gap-2',
+              (filters.dateRange.from || filters.dateRange.to) && 'bg-primary/10 text-primary border-primary/20'
+            )}
+          >
+            <CalendarIcon className="h-4 w-4" aria-hidden="true" />
+            <span>Período</span>
+            {(filters.dateRange.from || filters.dateRange.to) && (
+              <span className="flex items-center gap-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
+                {(filters.dateRange.from ? 1 : 0) + (filters.dateRange.to ? 1 : 0)}
+              </span>
+            )}
           </PopoverTrigger>
           <PopoverContent className="w-72 p-2" side="bottom" align="start">
             <div className="flex items-center justify-between px-2 py-1">
