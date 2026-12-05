@@ -1,4 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Accordion } from '@/components/ui/accordion';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import type { Violation, Severity, WCAGLevel } from '@/types/audit';
@@ -46,7 +47,7 @@ export function ViolationList({
 
         <TabsContent value="severity">
           <ScrollArea className="h-[calc(100vh-300px)] max-h-[600px]">
-            <div className="space-y-3 p-1 pr-4">
+            <Accordion className="space-y-3 p-1 pr-4">
               {SEVERITIES.map((severity) => {
                 const items = grouped.bySeverity[severity];
                 if (items.length === 0) return null;
@@ -59,13 +60,13 @@ export function ViolationList({
                   />
                 );
               })}
-            </div>
+            </Accordion>
           </ScrollArea>
         </TabsContent>
 
         <TabsContent value="level">
           <ScrollArea className="h-[calc(100vh-300px)] max-h-[600px]">
-            <div className="space-y-3 p-1 pr-4">
+            <Accordion className="space-y-3 p-1 pr-4">
               {LEVELS.map((level) => {
                 const items = grouped.byLevel[level];
                 if (items.length === 0) return null;
@@ -78,13 +79,13 @@ export function ViolationList({
                   />
                 );
               })}
-            </div>
+            </Accordion>
           </ScrollArea>
         </TabsContent>
 
         <TabsContent value="rule">
           <ScrollArea className="h-[calc(100vh-300px)] max-h-[600px]">
-            <div className="space-y-3 p-1 pr-4">
+            <Accordion className="space-y-3 p-1 pr-4">
               {Object.entries(grouped.byRule)
                 .sort(([, a], [, b]) => b.length - a.length)
                 .map(([ruleId, items]) => (
@@ -95,7 +96,7 @@ export function ViolationList({
                     ruleId={ruleId}
                   />
                 ))}
-            </div>
+            </Accordion>
           </ScrollArea>
         </TabsContent>
       </Tabs>
