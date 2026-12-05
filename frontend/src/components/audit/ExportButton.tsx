@@ -1,5 +1,6 @@
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 import { Download, FileText, FileSpreadsheet } from 'lucide-react';
 import { useAuditContext } from '@/context/AuditContext';
 import { downloadJSON, downloadPDF, downloadCSV } from '@/utils/export';
@@ -45,11 +46,9 @@ export function ExportButton() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger>
-        <Button variant="outline" className="gap-2">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Exportar
-        </Button>
+      <DropdownMenuTrigger className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}>
+        <Download className="h-4 w-4" aria-hidden="true" />
+        Exportar
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => handleExport('json')}>

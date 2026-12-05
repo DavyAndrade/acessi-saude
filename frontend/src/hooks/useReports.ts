@@ -21,6 +21,14 @@ async function fetchJsonWithFallback<T>(primaryUrl: string, fallbackUrl: string,
   return (await fallbackResponse.json()) as T;
 }
 
+export async function fetchReportByFilename(filename: string): Promise<AuditReport> {
+  return fetchJsonWithFallback<AuditReport>(
+    `${API_REPORTS_URL}/${encodeURIComponent(filename)}`,
+    `/reports/${filename}`,
+    'Falha ao carregar relatório'
+  );
+}
+
 export function useReports() {
   const [manifest, setManifest] = useState<AuditMeta[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,11 +61,7 @@ export function useReports() {
     }
 
     try {
-      const data = await fetchJsonWithFallback<AuditReport>(
-        `${API_REPORTS_URL}/${encodeURIComponent(filename)}`,
-        `/reports/${filename}`,
-        'Falha ao carregar relatório'
-      );
+      const data = await fetchReportByFilename(filename);
       setReportsCache((prev) => {
         const next = new Map(prev);
         next.set(filename, data);
